@@ -1,0 +1,2 @@
+# Introduction
+This workshop will have you build an automatic hand sanitizer dispenser using an Arduino, a stepper motor, and an ultrasonic sensor. The project will be powered by a 9V battery. The purpose of this workshop is to strengthen your overall Arduino skills in the areas of setting up input/output, utilizing built in code libraries, and writing your own conditionals. You will also get a chance to wire up a breadboard.
