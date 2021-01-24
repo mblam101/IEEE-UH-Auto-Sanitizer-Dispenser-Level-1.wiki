@@ -42,4 +42,4 @@ If you are getting a _board at COM# is not available_  error when uploading your
 **Tools -> Board: "_board name_"** and make sure you have your version of Arduino selected.
 # Ultrasonic Sensor
 You just got an introduction to the Arduino IDE, and some things may still be confusing. That's ok, you will learn more through the introduction of the ultrasonic sensor. Now first we need to start small and just try and figure out how this sensor works before attempting to make the automatic dispenser. Your sensor should looks something like this:  
-![Ultrasonic](https://i.imgur.com/UsqjXCQ.jpg)
+![Ultrasonic](https://i.imgur.com/jORJlun.jpg)
