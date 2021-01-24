@@ -18,3 +18,28 @@ This workshop will have you build a touchless automatic hand sanitizer dispenser
 # Approach
 Remember, when attempting this lab it is ok to deviate from the this wiki! The purpose is to learn about the Arduino and electronics, not to just copy everything here blindly. With that being said, we know what task we want to accomplish: we want to place our hand under the sanitizer pump and have the Arduino react and dispense gel into our hand without us touching the pump. We have two sensors that can help us accomplish this task: the ultrasonic sensor and the stepper motor. The ultrasonic sensor can detect objects a certain distance away from it - like a hand! We can then use the stepper motor to depress the pump. Before we can continue, you must understand how the Arduino IDE works.
 # Arduino IDE
+Go ahead install the Arduino IDE from https://www.arduino.cc/en/software/  
+Once installed, navigate to   **File -> New**   in the top left corner. You just opened your first sketch! this is where you will write your code, but you first need to understand the different sections of your sketch. In your blank sketch you should see something like this:  
+``` 
+ void setup() {  
+  // put your setup code here, to run once:
+
+}
+
+void loop() {  
+  // put your main code here, to run repeatedly:
+
+}
+```  
+The `void setup()` runs once, and it is where we will specify if an Arduino pin is an input or an output. The `void loop()` is where the main code is placed, and once uploaded on to the Arduino it will run that main code until you power off your Arduino or download something else to it. For this workshop, this is where you will write your code that waits for your hand to be present in front of the pump, and then depresses the pump.  
+  
+When you want to upload your code to your Arduino, connect your USB cable from you Arduino to your computer. Make sure you have the sketch you want open, then press the **upload** button in the top left.   
+![Arduino Upload Button](https://i.imgur.com/MAfwbsE.png)  
+  
+In the top left, you can navigate to **Tools -> Serial Monitor** to pop out a helpful window that allows you to send and receive messages from the Arduino. This will be helpful for debugging our code! Note: The **Serial Monitor** window will only pop up if you are connected to the Arduino.  
+  
+If you are getting a _board at COM# is not available_  error when uploading your code, then go to **Tools -> Port** and select the other COM channel. Also check   
+**Tools -> Board: "_board name_"** and make sure you have your version of Arduino selected.
+# Ultrasonic Sensor
+You just got an introduction to the Arduino IDE, and some things may still be confusing. That's ok, you will learn more through the introduction of the ultrasonic sensor. Now first we need to start small and just try and figure out how this sensor works before attempting to make the automatic dispenser. Your sensor should looks something like this:  
+![Ultrasonic](https://i.imgur.com/UsqjXCQ.jpg)
