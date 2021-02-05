@@ -51,4 +51,4 @@ Just rearrange and solve for distance: **_distance_ = _speed_ * _time_**.
   
 However, there is important detail that we are missing. When the ultrasonic sensor emits a wave it has to travel to the object and back, which is actually twice the distance we are trying to measure.  
   
-So our formula should be: **_distance_ = 0.5* _speed_ * _time_**
+So our formula should be: **_distance_ = 0.5 * _speed_ * _time_**
