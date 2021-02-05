@@ -53,4 +53,53 @@ However, there is important detail that we are missing. When the ultrasonic sens
   
 So our formula should be: **_distance_ = 0.5 * _speed_ * _time_** - remember this formula, we will need it in our code!  
   
-So now that we know the theory behind this concept, lets write some code. 
+So now that we know the theory behind this concept, lets see some code. 
+
+```
+int trigPin = 9;
+int echoPin = 10;
+
+float duration, distance;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+  distance = (duration*.0343)/2;
+  Serial.print("Distance: ");
+  Serial.println(distance);
+  delay(100);
+}
+```
+This code was written by Isaac100 at the Arduino website: https://create.arduino.cc/projecthub/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-036380 (check out his link, his explanation is very good!).  
+  
+Isaac explains his code very well, but I will go ahead and give some additional explanation to those who maybe unfamiliar with the Arduino or coding in general. The first two lines,  
+  
+`int trigPin = 9;`  
+`int echoPin = 10;`  
+  
+are declaring variables (trigPin and echoPin) of type integer and setting them equal to 9 and 10 respectively. We are doing this because we want to specify the pin-mode of digital pins 9 and 10 on our Arduino. All that means is that we want to know if D9 and D10 are inputs or outputs. D9 and D10 are located on the bottom right of the Arduino Nano picture below. A different Arduino version will work, the pins might be in a different spot.
+
+![Arduino Nano](https://i.imgur.com/vrlAR8z.png)  
+  
+But we haven't specified our pin-mode just yet, we just gave the numbers 9 and 10 a name that means something to us as a programmer. Lets look at the next block of code.  
+  
+```
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  Serial.begin(9600);
+}
+```  
+  
+The `setup()` is a function with no arguments that will run once when we execute our code. Here we are going to specify our pin-modes for our ultrasonic sensor. `pinMode(pin,mode)` is a built in function that takes in two arguments: the pin number x and the mode (must be OUTPUT or INPUT). It does not return a value, but it does setup our digital pins for use. You could replace `pinMode(trigPin, OUTPUT);` with `pinMode(9, OUTPUT);` and still get the same result, but this is bad practice as the number '9' is not a good descriptor for our pin. As a side not, using pins D9 and D10 were selected at random here. You can use any of the D2 - D12 pins on your Arduino! `Serial.begin(9600);` is another built in function, with the argument this time being 9600. At this time, just know that it sets the data rate in bits per second, and is needed to use the Serial Monitor.
