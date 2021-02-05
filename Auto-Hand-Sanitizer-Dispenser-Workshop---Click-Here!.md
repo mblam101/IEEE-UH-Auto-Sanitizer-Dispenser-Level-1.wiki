@@ -103,3 +103,20 @@ void setup() {
 ```  
   
 The `setup()` is a function with no arguments that will run once when we execute our code. Here we are going to specify our pin-modes for our ultrasonic sensor. `pinMode(pin,mode)` is a built in function that takes in two arguments: the pin number x and the mode (must be OUTPUT or INPUT). It does not return a value, but it does setup our digital pins for use. You could replace `pinMode(trigPin, OUTPUT);` with `pinMode(9, OUTPUT);` and still get the same result, but this is bad practice as the number '9' is not a good descriptor for our pin. As a side not, using pins D9 and D10 were selected at random here. You can use any of the D2 - D12 pins on your Arduino! `Serial.begin(9600);` is another built in function, with the argument this time being 9600. At this time, just know that it sets the data rate in bits per second, and is needed to use the Serial Monitor.
+
+```
+void loop() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+  distance = (duration*.0343)/2;
+  Serial.print("Distance: ");
+  Serial.println(distance);
+  delay(100);
+}
+```
+The `void loop()' is going to be the main section of the program. Once loaded onto the Arduino, this segment will execute over and over until you power your Arduino off. For the explanation of how this code works, please look at the original creator at the link mentioned above. Earlier in the code, `float duration, distance;` was declared, but not assigned a variable. As you can see, they are assigned values in this segment of the code. A float (floating point number) is basically a number that can hold some spots after its decimal place (ex: 1.23), although there is technically more to it.
