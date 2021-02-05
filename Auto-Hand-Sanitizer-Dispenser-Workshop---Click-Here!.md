@@ -49,4 +49,6 @@ What does this allow us to calculate? Well, we know that the _speed_ of ultrasou
 We can use the basic speed formula from physics to help us: **_speed_ = _distance_/_time_**.  
 Just rearrange and solve for distance: **_distance_ = _speed_ * _time_**.  
   
-However, there is important detail that we are missing. Take a look at the picture below.
+However, there is important detail that we are missing. When the ultrasonic sensor emits a wave it has to travel to the object and back, which is actually twice the distance we are trying to measure.  
+  
+So our formula should be: **_distance_ = 0.5* _speed_ * _time_**
