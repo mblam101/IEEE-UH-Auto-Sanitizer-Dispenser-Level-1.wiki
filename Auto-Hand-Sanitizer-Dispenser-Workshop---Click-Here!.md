@@ -44,4 +44,9 @@ If you are getting a _board at COM# is not available_  error when uploading your
 You just got an introduction to the Arduino IDE, and some things may still be confusing. That's ok, you will learn more through the introduction of the ultrasonic sensor. First we need to start small and just try and figure out how this sensor works before attempting to make the automatic dispenser. Your sensor should looks something like this:  
 ![Ultrasonic](https://i.imgur.com/jORJlun.jpg)  
 Well how does this work? This sensor works on the principle of echolocation, where a sound wave is emitted from a source, bounces off of an object, and is picked back up by the source (This is how bats locate their prey!). If you take a look at the picture, you will see the two speaker looking objects on the sensor. One of those sends out the ultrasonic wave, and is called the **Trigger**. The wave that is sent out by the **Trigger** will bounce off of the object and return back to the sensor to be picked up by the other one, called the **Echo**. Looking back at the picture, you can see the two pins that will connect to the Arduino (trig and echo)!  
-What does this allow us to calculate? Well, we know that the speed of 
+What does this allow us to calculate? Well, we know that the _speed_ of ultrasound through air is 340 [m/s]. This is a constant that does not change in our case. We also know that it takes _time_ for any wave to travel, bounce off an object, then return to its source. The further away an object is, the more time it takes for the wave to return to its source! now we know the _speed_ of the ultrasonic wave and the _time_ it takes to return to our sensor from an object.  
+  
+We can use the basic speed formula from physics to help us: **_speed_ = _distance_/_time_**.  
+Just rearrange and solve for distance: **_distance_ = _speed_ * _time_**.  
+  
+However, there is important detail that we are missing. Take a look at the picture below.
