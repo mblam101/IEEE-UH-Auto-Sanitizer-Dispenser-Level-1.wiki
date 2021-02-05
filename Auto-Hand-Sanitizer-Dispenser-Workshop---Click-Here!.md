@@ -41,5 +41,6 @@ In the top left, you can navigate to **Tools -> Serial Monitor** to pop out a he
 If you are getting a _board at COM# is not available_  error when uploading your code, then go to **Tools -> Port** and select the other COM channel. Also check   
 **Tools -> Board: "_board name_"** and make sure you have your version of Arduino selected.
 # Ultrasonic Sensor
-You just got an introduction to the Arduino IDE, and some things may still be confusing. That's ok, you will learn more through the introduction of the ultrasonic sensor. Now first we need to start small and just try and figure out how this sensor works before attempting to make the automatic dispenser. Your sensor should looks something like this:  
-![Ultrasonic](https://i.imgur.com/jORJlun.jpg)
+You just got an introduction to the Arduino IDE, and some things may still be confusing. That's ok, you will learn more through the introduction of the ultrasonic sensor. First we need to start small and just try and figure out how this sensor works before attempting to make the automatic dispenser. Your sensor should looks something like this:  
+![Ultrasonic](https://i.imgur.com/jORJlun.jpg)  
+Well how does this work? This sensor works on the principle of echolocation, where a sound wave is emitted from a source, bounces off of an object, and is picked back up by the source (This is how bats locate their prey!). If you take a look at the picture, you will see the two speaker looking objects on the sensor. One of those  
