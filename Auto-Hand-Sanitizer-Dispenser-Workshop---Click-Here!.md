@@ -119,4 +119,6 @@ void loop() {
   delay(100);
 }
 ```
-The `void loop()' is going to be the main section of the program. Once loaded onto the Arduino, this segment will execute over and over until you power your Arduino off. For the explanation of how this code works, please look at the original creator at the link mentioned above. Earlier in the code, `float duration, distance;` was declared, but not assigned a variable. As you can see, they are assigned values in this segment of the code. A float (floating point number) is basically a number that can hold some spots after its decimal place (ex: 1.23), although there is technically more to it.
+The `void loop()' is going to be the main section of the program. Once loaded onto the Arduino, this segment will execute over and over until you power your Arduino off. For the explanation of how this code works, please look at the original creator at the link mentioned above. Earlier in the code, `float duration, distance;` was declared, but not assigned a variable. As you can see, they are assigned values in this segment of the code. A float (floating point number) is basically a number that can hold some spots after its decimal place (ex: 1.23), although there is technically more to it.  
+  
+`digitalWrite(pin,value)` is another built in function that specifies if you want to write a logic high or low to a pin (on or off). We use this to control our sensor.
