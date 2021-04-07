@@ -123,4 +123,15 @@ The `void loop()` is going to be the main section of the program. Once loaded on
   
 `digitalWrite(pin,value)` is another built in function that specifies if you want to write a logic high or low to a pin (on or off). We use this to control our sensor.
 # Motors
-In general, there are three types of motors to choose from: the DC motor, the stepper motor, and the servo motor. The DC motor is the most simple design, as it is just some coils in a magnetic field that rotate when a current is applied to those coils (the right hand rule). The problem with DC motors is that they cannot make precise movements, so they will not be suited for this workshop.
+In general, there are three types of motors to choose from: the DC motor, the stepper motor, and the servo motor. The DC motor is the most simple design, as it is just some coils in a magnetic field that rotate when a current is applied to those coils (the right hand rule). The problem with DC motors is that they cannot make precise movements, so they will not be suited for this workshop.  
+  
+We still have two other options, both of which are great for the job. The servo motor is very similar to a DC motor, except it contains gearing within it to slow down the speed and increase torque. One of these gears has an encoder on it, which keeps track of the position of the gear (in degrees) to allow for precise movements.  
+  
+The last type of motor is called the stepper motor, which also allows for precise movements - but in a different way. The stepper motor has a series of poles surrounding the main rotor. The rotor has magnets on it, which can be rotated by alternating a current through the poles. This allows for precise movements, but draws a lot of current. Stepper motors often come with a driver board to control it.  
+  
+Here's some more information on the motors - it has some cool graphics:   
+https://www.seeedstudio.com/blog/2019/04/01/choosing-the-right-motor-for-your-project-dc-vs-stepper-vs-servo-motors/  
+
+Check and see which type of motor you have, and continue to the section that helps you the most.
+# Servo Motor & Arduino
+Now we know what makes these motors special, so we have to write our code in a way that interfaces correctly with them.
