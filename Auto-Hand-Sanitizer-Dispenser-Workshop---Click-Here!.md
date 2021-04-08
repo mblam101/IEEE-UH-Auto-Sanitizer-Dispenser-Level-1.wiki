@@ -171,4 +171,5 @@ void loop() {
 
 ```  
   
-This example code takes advantage of a built in library `Servo.h`, which is a series of functions created by the Arduino team to interface with a servo motor (creating these functions on our own would by a project in and of itself). The most confusing part of this code is probably the concept of a `for()` loop. A `for()` has three components to it, which can be seen in this segment from the code: `for (pos = 0; pos <= 180; pos += 1)`. `pos = 0;` is initializing the variable `pos` to the value 0.
+This example code takes advantage of a built in library `Servo.h`, which is a series of functions created by the Arduino team to interface with a servo motor (creating these functions on our own would by a project in and of itself). The most confusing part of this code is probably the concept of a `for()` loop. A `for()` has three components to it, which can be seen in this segment from the code: `for (pos = 0; pos <= 180; pos += 1)`. The code   
+`pos = 0;` is initializing the variable `pos` to the value 0. The code `pos <= 180;` means to continue executing the body of the for loop until the value of `pos` is less than or equal to 180. Lastly, `pos += 1` is shorthand for `pos = pos +1` (which means to add 1 to `pos`). If we put it all together, this means that the body of the for loop will execute 180 times in total.
