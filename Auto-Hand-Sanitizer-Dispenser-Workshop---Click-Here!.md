@@ -197,7 +197,7 @@ The link above explains the example code for a stepper motor far better than I c
 17.	}
 ```  
 Here is the example code from the website that was just posted above. In the line of code that reads `Stepper stepper(STEPS, 8, 10, 9, 11);`, a Stepper object is being created that is controlled by the digital pins 8, 9, 10, and 11. The reason we need four digital pins is because this specific stepper motor (28BYJ-48) has four poles in it, which need to be controlled in succession in order to rotate the rotor. Now the details of how the `Stepper.h` functions work is kind of hidden behind a curtain, and it is okay to have only a surface level understanding. If you have a stepper motor, I suggest playing with the values and see how it changes!  
-# Bring it Together  
+# Bring it Together (Plus Tips)  
 At this point, you should be able to control a motor and an ultrasonic sensor with an Arduino. Now try and combine your knowledge to create the automatic hand sanitizer dispenser! Get creative in where you position your hardware, that is what makes it fun!  
   
 Now you may need some logic to ensure that the motor only activates when you need it to. I recommend using an `if()` statement. Lets say we have the following:  
@@ -213,8 +213,12 @@ Let's also assume that this code block is only a segment of the full code, and t
   
 Similarly, `if(distance < 10 && initFlag == 1)` means that the body of the `if()` statement will only execute if the value of `distance` is less than 10 AND if the value of `initFlag` equals exactly 1.  
   
-Now depending on which servo or stepper motor you use, you may find out that your Arduino's 5V power pin cannot supply enough current to both the motor and ultrasonic sensor (or to the motor alone). To get around this, we can use an external 9V battery to power our motor.  
+Now depending on which servo or stepper motor you use, you may find out that your Arduino's 5V power pin cannot supply enough current to both the motor and ultrasonic sensor (or to the motor alone). To get around this, we can use an external 9V battery to power our motor. WARNING: check and see what voltage rating your motor has. Most should be able to handle 9V no problem, but it does not hurt to check.
   
-![9Vbatt](https://i.imgur.com/VOp3lCf.jpg)
-
-
+![9Vbatt](https://i.imgur.com/osJpPgl.jpg)  
+  
+My particular setup used a stepper motor, but the concept will be the same for a servo. Basically, the wiring for the ultrasonic sensor does not change. Also, the wiring for the signal wire(s) for the motor does not change. What does change is the wiring for the power wire for your motor. Lets take a closer look.  
+  
+![zoomin9vbatt](https://i.imgur.com/M2g9zF3.jpg)  
+  
+Notice how the bottom bus strip is receiving 5V from the Arduino, and that the Arduino's ground is also connected to that bus strip. Still focusing on that bottom bus strip, notice how we have three black wires connected to the Arduino's ground. These wires are the negative terminals for the motor, ultrasonic sensor, and the 9V battery. It is very important that all of your components have a common ground! Without it you will run into power supply issues (the voltages are not in reference to each other), and it will most likely not work. The red wire in that bottom bus strip is the positive terminal for the ultrasonic sensor (it is operating on 5V). Now we want to provide 9V to our motor, so we are going to use the top bus strip to be our 9V channel. The two wires on the top bus strip are the positive wire for the motor and the positive end of the 9V battery. With this setup, our ultrasonic sensor runs on 5V and our motor on 9V!
