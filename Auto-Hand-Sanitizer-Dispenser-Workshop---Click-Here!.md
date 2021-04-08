@@ -196,4 +196,25 @@ The link above explains the example code for a stepper motor far better than I c
 16.	stepper.step(-2038); // do 2038 steps in the other direction with faster speed -- corresponds to one revolution in 10 seconds
 17.	}
 ```  
-Here is the example code from the website that was just posted above. In the line of code that reads `Stepper stepper(STEPS, 8, 10, 9, 11);`, a Stepper object is being created that is controlled by the digital pins 8, 9, 10, and 11. The reason we need four digital pins is because this specific stepper motor (28BYJ-48) has four poles in it, which need to be controlled in succession in order to rotate the rotor. Now the details of how the `Stepper.h` functions work is kind of hidden behind a curtain, and it is okay to have only a surface level understanding. If you have a stepper motor, I suggest playing with the values and see how it changes!
+Here is the example code from the website that was just posted above. In the line of code that reads `Stepper stepper(STEPS, 8, 10, 9, 11);`, a Stepper object is being created that is controlled by the digital pins 8, 9, 10, and 11. The reason we need four digital pins is because this specific stepper motor (28BYJ-48) has four poles in it, which need to be controlled in succession in order to rotate the rotor. Now the details of how the `Stepper.h` functions work is kind of hidden behind a curtain, and it is okay to have only a surface level understanding. If you have a stepper motor, I suggest playing with the values and see how it changes!  
+# Bring it Together  
+At this point, you should be able to control a motor and an ultrasonic sensor with an Arduino. Now try and combine your knowledge to create the automatic hand sanitizer dispenser! Get creative in where you position your hardware, that is what makes it fun!  
+  
+Now you may need some logic to ensure that the motor only activates when you need it to. I recommend using an `if()` statement. Lets say we have the following:  
+```
+int distance = 3;  
+void loop() {
+  if(distance <= 4){
+    //do something cool
+  }
+}
+```  
+Let's also assume that this code block is only a segment of the full code, and that the variable distance can change values elsewhere in the code. Here, the code will only 'do something cool' if the value of distance is less than or equal to the value 4. If that condition is not met, then the inside of that `if()` statement is skipped over.  
+  
+Similarly, `if(distance < 10 && initFlag == 1)` means that the body of the `if()` statement will only execute if the value of `distance` is less than 10 AND if the value of `initFlag` equals exactly 1.  
+  
+Now depending on which servo or stepper motor you use, you may find out that your Arduino's 5V power pin cannot supply enough current to both the motor and ultrasonic sensor (or to the motor alone). To get around this, we can use an external 9V battery to power our motor.  
+  
+![9Vbatt](https://i.imgur.com/VOp3lCf.jpg)
+
+
