@@ -134,4 +134,41 @@ https://www.seeedstudio.com/blog/2019/04/01/choosing-the-right-motor-for-your-pr
 
 Check and see which type of motor you have, and continue to the section that helps you the most.
 # Servo Motor & Arduino
-Now we know what makes these motors special, so we have to write our code in a way that interfaces correctly with them.
+Now we know what makes these motors special, so we have to write our code in a way that interfaces correctly with them. Lets take a look at some example code for a servo motor from: https://www.arduino.cc/en/Tutorial/LibraryExamples/Sweep  
+  
+```
+/* Sweep
+ by BARRAGAN <http://barraganstudio.com>
+ This example code is in the public domain.
+
+ modified 8 Nov 2013
+ by Scott Fitzgerald
+ http://www.arduino.cc/en/Tutorial/Sweep
+*/
+
+#include <Servo.h>
+
+Servo myservo;  // create servo object to control a servo
+// twelve servo objects can be created on most boards
+
+int pos = 0;    // variable to store the servo position
+
+void setup() {
+  myservo.attach(9);  // attaches the servo on pin 9 to the servo object
+}
+
+void loop() {
+  for (pos = 0; pos <= 180; pos += 1) { // goes from 0 degrees to 180 degrees
+    // in steps of 1 degree
+    myservo.write(pos);              // tell servo to go to position in variable 'pos'
+    delay(15);                       // waits 15ms for the servo to reach the position
+  }
+  for (pos = 180; pos >= 0; pos -= 1) { // goes from 180 degrees to 0 degrees
+    myservo.write(pos);              // tell servo to go to position in variable 'pos'
+    delay(15);                       // waits 15ms for the servo to reach the position
+  }
+}
+
+```  
+  
+This example code takes advantage of a built in library `Servo.h`, which is a series of functions created by the Arduino team to interface with a servo motor (creating these functions on our own would by a project in and of itself).
