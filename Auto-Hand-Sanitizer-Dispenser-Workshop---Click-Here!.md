@@ -172,4 +172,28 @@ void loop() {
 ```  
   
 This example code takes advantage of a built in library `Servo.h`, which is a series of functions created by the Arduino team to interface with a servo motor (creating these functions on our own would by a project in and of itself). The most confusing part of this code is probably the concept of a `for()` loop. A `for()` has three components to it, which can be seen in this segment from the code: `for (pos = 0; pos <= 180; pos += 1)`. The code   
-`pos = 0;` is initializing the variable `pos` to the value 0. The code `pos <= 180;` means to continue executing the body of the for loop until the value of `pos` is less than or equal to 180. Lastly, `pos += 1` is shorthand for `pos = pos +1` (which means to add 1 to `pos`). If we put it all together, this means that the body of the for loop will execute 180 times in total. In this case, with each execution of the for loop the servo position is incremented by 1 degree (until 180 degrees). This is what moves the servo motor. Basically, for loops will continually execute their body of code over and over for a set number of iterations. Once it finishes its iterations, then the next section of the `void loop()` executes. 
+`pos = 0;` is initializing the variable `pos` to the value 0. The code `pos <= 180;` means to continue executing the body of the for loop until the value of `pos` is less than or equal to 180. Lastly, `pos += 1` is shorthand for `pos = pos +1` (which means to add 1 to `pos`). If we put it all together, this means that the body of the for loop will execute 180 times in total. In this case, with each execution of the for loop the servo position is incremented by 1 degree (until 180 degrees). This is what moves the servo motor. Basically, for loops will continually execute their body of code over and over for a set number of iterations. Once it finishes its iterations, then the next section of the `void loop()` executes.   
+# Stepper Motor & Arduino  
+The stepper motor is going to implemented slightly different, but luckily Arduino has a `Stepper.h` library for us to use. We are going to borrow some code from: https://www.seeedstudio.com/blog/2019/03/04/driving-a-28byj-48-stepper-motor-with-a-uln2003-driver-board-and-arduino/  
+  
+The link above explains the example code for a stepper motor far better than I could, so definitely check it out. It has some great animations as well to really solidify the content.  
+``` 
+1.	#include <Stepper.h>
+2.	
+3.	#define STEPS 2038 // the number of steps in one revolution of your motor (28BYJ-48)
+4.	
+5.	Stepper stepper(STEPS, 8, 10, 9, 11);
+6.	
+7.	void setup() {
+8.	// nothing to do
+9.	}
+10.	
+11.	void loop() {
+12.	stepper.setSpeed(1); // 1 rpm
+13.	stepper.step(2038); // do 2038 steps -- corresponds to one revolution in one minute
+14.	delay(1000); // wait for one second
+15.	stepper.setSpeed(6); // 6 rpm
+16.	stepper.step(-2038); // do 2038 steps in the other direction with faster speed -- corresponds to one revolution in 10 seconds
+17.	}
+```  
+Here is the example code from the website that was just posted above. In the line of code that reads `Stepper stepper(STEPS, 8, 10, 9, 11);`, a Stepper object is being created that is controlled by the digital pins 8, 9, 10, and 11. The reason we need four digital pins is because this specific stepper motor (28BYJ-48) has four poles in it, which need to be controlled in succession in order to rotate the rotor. Now the details of how the `Stepper.h` functions work is kind of hidden behind a curtain, and it is okay to have only a surface level understanding.
